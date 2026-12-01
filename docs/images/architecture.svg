@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0E7490"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="620" rx="16" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="24" font-weight="700" fill="#0B3C49">System architecture</text>
+  <text x="40" y="74" font-size="14" fill="#64748B">Three Python files, each with one job, plus two CSV files for storage</text>
+
+  <!-- User -->
+  <rect x="380" y="96" width="240" height="52" rx="26" fill="#0B3C49"/>
+  <text x="500" y="128" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="middle">User (web browser)</text>
+  <line x1="500" y1="150" x2="500" y2="186" stroke="#0E7490" stroke-width="2.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+  <!-- app.py -->
+  <rect x="60" y="190" width="880" height="140" rx="14" fill="#E6F4F7" stroke="#0E7490" stroke-width="2"/>
+  <text x="84" y="222" font-size="18" font-weight="700" fill="#0B3C49">app.py</text>
+  <text x="152" y="222" font-size="15" fill="#334155">User interface built with Streamlit</text>
+  <g font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">
+    <rect x="84" y="246" width="150" height="56" rx="10" fill="#0E7490"/><text x="159" y="279">Dashboard</text>
+    <rect x="250" y="246" width="160" height="56" rx="10" fill="#0E7490"/><text x="330" y="279">Patient Records</text>
+    <rect x="426" y="246" width="170" height="56" rx="10" fill="#0E7490"/><text x="511" y="279">Record Vital Signs</text>
+    <rect x="612" y="246" width="150" height="56" rx="10" fill="#0E7490"/><text x="687" y="279">Patient Report</text>
+    <rect x="778" y="246" width="140" height="56" rx="10" fill="#0E7490"/><text x="848" y="270">Statistics &amp;</text><text x="848" y="289">Reports</text>
+  </g>
+
+  <!-- arrows to modules -->
+  <line x1="270" y1="332" x2="270" y2="378" stroke="#0E7490" stroke-width="2.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <line x1="730" y1="332" x2="730" y2="378" stroke="#0E7490" stroke-width="2.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="282" y="361" font-size="13" fill="#64748B">save / load</text>
+  <text x="742" y="361" font-size="13" fill="#64748B">check / calculate / draw</text>
+
+  <!-- patient_data.py -->
+  <rect x="60" y="382" width="420" height="130" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="84" y="414" font-size="18" font-weight="700" fill="#0B3C49">patient_data.py</text>
+  <text x="84" y="438" font-size="14" fill="#0E7490" font-weight="600">Data layer · pandas</text>
+  <text x="84" y="464" font-size="14" fill="#334155">Load and save CSV files</text>
+  <text x="84" y="486" font-size="14" fill="#334155">Add · search · update · delete (CRUD)</text>
+
+  <!-- analysis.py -->
+  <rect x="520" y="382" width="420" height="130" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="544" y="414" font-size="18" font-weight="700" fill="#0B3C49">analysis.py</text>
+  <text x="544" y="438" font-size="14" fill="#0E7490" font-weight="600">Analysis layer · NumPy · Matplotlib</text>
+  <text x="544" y="464" font-size="14" fill="#334155">Check vital signs · decide risk level</text>
+  <text x="544" y="486" font-size="14" fill="#334155">Statistics · charts</text>
+
+  <!-- storage -->
+  <line x1="270" y1="514" x2="270" y2="546" stroke="#0E7490" stroke-width="2.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect x="90" y="550" width="170" height="44" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="175" y="578" font-size="14" font-weight="600" fill="#92400E" text-anchor="middle">data/patients.csv</text>
+  <rect x="280" y="550" width="170" height="44" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="365" y="578" font-size="14" font-weight="600" fill="#92400E" text-anchor="middle">data/vitals.csv</text>
+
+  <text x="544" y="566" font-size="13" fill="#64748B">analysis.py never touches the files directly:</text>
+  <text x="544" y="586" font-size="13" fill="#64748B">app.py loads data, analysis.py processes it.</text>
+</svg>
