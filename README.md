@@ -72,13 +72,9 @@ This project solves that with a simple, fully working application:
 
 | Dashboard | Patient report |
 |:---:|:---:|
-| <a href="docs/images/dashboard.png"><img src="docs/images/previews/dashboard.png" alt="Dashboard" width="420"></a> | <a href="docs/images/patient-report.png"><img src="docs/images/previews/patient-report.png" alt="Patient report" width="420"></a> |
+| <img src="docs/images/dashboard.png" alt="Dashboard" width="420"> | <img src="docs/images/patient-report.png" alt="Patient report" width="420"> |
 | **Recording vital signs** | **Statistics and reports** |
-| <a href="docs/images/record-vitals.png"><img src="docs/images/previews/record-vitals.png" alt="Recording vital signs" width="420"></a> | <a href="docs/images/statistics.png"><img src="docs/images/previews/statistics.png" alt="Statistics" width="420"></a> |
-| **Patient records** | **Adding a patient** |
-| <a href="docs/images/patient-records.png"><img src="docs/images/previews/patient-records.png" alt="Patient records" width="420"></a> | <a href="docs/images/add-patient.png"><img src="docs/images/previews/add-patient.png" alt="Adding a patient" width="420"></a> |
-
-<sub>Click any screenshot to see it full size.</sub>
+| <img src="docs/images/record-vitals.png" alt="Recording vital signs" width="420"> | <img src="docs/images/statistics.png" alt="Statistics" width="420"> |
 
 ## How it works
 
@@ -95,10 +91,13 @@ This project solves that with a simple, fully working application:
 
 ### Risk level
 
-<p align="center"><img src="docs/images/risk-logic.svg" alt="Risk logic" width="90%"></p>
+The rule is deliberately simple: **count the abnormal vital signs.**
 
-The rule is deliberately simple and transparent: **count the abnormal vital signs** (0 → Low, 1 → Medium,
-2 or more → High), and any danger value is always High. See [docs/METHODOLOGY.md](docs/METHODOLOGY.md) for details.
+| Abnormal vital signs | Risk level |
+|---|---|
+| 0 | 🟢 Low |
+| 1 | 🟡 Medium |
+| 2 or more, **or** any danger value | 🔴 High |
 
 ## Architecture
 
@@ -111,8 +110,6 @@ The code is split into **three files, each with a single responsibility**:
 | [`app.py`](app.py) | User interface: the sidebar menu and five pages built with Streamlit |
 | [`patient_data.py`](patient_data.py) | Data layer: loads and saves the CSV files with pandas (create, read, update, delete) |
 | [`analysis.py`](analysis.py) | Analysis layer: vital-sign checks, risk level, NumPy statistics and Matplotlib charts |
-
-More detail, including a sequence diagram and the data model, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Tech stack
 
@@ -139,11 +136,8 @@ hospital-patient-monitoring/
 │   ├── patients.csv        # 30 fictional patients
 │   └── vitals.csv          # 205 vital-sign readings
 ├── docs/
-│   ├── ARCHITECTURE.md     # Design, modules, diagrams
-│   ├── METHODOLOGY.md      # Medical ranges, risk rule, statistics
 │   ├── USER_GUIDE.md       # How to use every page
-│   ├── Project_Guide.pdf   # Full project guide (code explanation)
-│   └── images/             # Screenshots and diagrams
+│   └── images/             # Screenshots and diagrams used in this README
 ├── presentation/
 │   ├── Hospital_Patient_Monitoring_Slides.pdf
 │   └── Hospital_Patient_Monitoring_Slides.pptx
@@ -212,10 +206,7 @@ The repository includes 30 fictional patients and 205 readings.
 
 | Document | Contents |
 |---|---|
-| [Architecture](docs/ARCHITECTURE.md) | System design, modules, data flow, data model, design decisions |
-| [Methodology](docs/METHODOLOGY.md) | Normal ranges, risk rule, possible health risks, statistics and charts |
 | [User guide](docs/USER_GUIDE.md) | How to install, run and use each page, troubleshooting |
-| [Project guide (PDF)](docs/Project_Guide.pdf) | Complete beginner-friendly explanation of the code |
 | [Presentation (PDF)](presentation/Hospital_Patient_Monitoring_Slides.pdf) | Project presentation slides |
 
 ## Limitations and future work
