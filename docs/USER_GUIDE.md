@@ -43,15 +43,11 @@ Use the menu on the left to move between the five pages.
 
 ### Add a new patient
 
-<img src="images/add-patient.png" alt="Add patient" width="100%">
-
 1. Open the **Add new patient** tab.
 2. Fill in the name (at least 3 letters), age, gender, blood group, phone, ward and medical history.
 3. Click **Add patient**. The new patient ID (for example `P0031`) is shown.
 
 ### Search, edit or delete
-
-<img src="images/patient-records.png" alt="Patient records" width="100%">
 
 1. Open the **Search, edit or delete** tab and type an ID, name or ward (for example `Cardiology`).
 2. Choose a patient from the drop-down list.
@@ -69,9 +65,7 @@ Use the menu on the left to move between the five pages.
 The reading is saved and checked immediately. Each vital sign appears in a **green box (Normal)** or a
 **red box (abnormal)**, followed by the **risk level** and the **possible health risks**.
 
-If the numbers are not valid (for example diastolic higher than systolic), an error is shown and nothing is saved:
-
-<img src="images/input-validation.png" alt="Input validation" width="100%">
+If the numbers are not valid (for example diastolic higher than systolic), an error is shown and nothing is saved.
 
 ## 6. Patient Report
 
